@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.PlayerDetailMapper">
+    
+    <resultMap type="PlayerDetail" id="PlayerDetailResult">
+        <result property="playerId"    column="player_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="teamId"    column="team_id"    />
+        <result property="height"    column="height"    />
+        <result property="weight"    column="weight"    />
+        <result property="nationality"    column="nationality"    />
+        <result property="preferredFoot"    column="preferred_foot"    />
+        <result property="totalGoals"    column="total_goals"    />
+        <result property="totalAssists"    column="total_assists"    />
+        <result property="totalYellowCards"    column="total_yellow_cards"    />
+        <result property="totalRedCards"    column="total_red_cards"    />
+        <result property="totalPlayingTime"    column="total_playing_time"    />
+        <result property="avgRating"    column="avg_rating"    />
+        <result property="photoUrl"    column="photo_url"    />
+        <result property="isCaptain"    column="is_captain"    />
+        <result property="playingStatus"    column="playing_status"    />
+        <result property="contractStart"    column="contract_start"    />
+        <result property="contractEnd"    column="contract_end"    />
+        <result property="marketValue"    column="market_value"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectPlayerDetailVo">
+        select player_id, user_id, team_id, height, weight, nationality, preferred_foot, total_goals, total_assists, total_yellow_cards, total_red_cards, total_playing_time, avg_rating, photo_url, is_captain, playing_status, contract_start, contract_end, market_value, create_by, create_time, update_by, update_time, remark from player_detail
+    </sql>
+
+    <select id="selectPlayerDetailList" parameterType="PlayerDetail" resultMap="PlayerDetailResult">
+        <include refid="selectPlayerDetailVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="teamId != null "> and team_id = #{teamId}</if>
+            <if test="height != null "> and height = #{height}</if>
+            <if test="weight != null "> and weight = #{weight}</if>
+            <if test="nationality != null  and nationality != ''"> and nationality = #{nationality}</if>
+            <if test="preferredFoot != null  and preferredFoot != ''"> and preferred_foot = #{preferredFoot}</if>
+            <if test="totalGoals != null "> and total_goals = #{totalGoals}</if>
+            <if test="totalAssists != null "> and total_assists = #{totalAssists}</if>
+            <if test="totalYellowCards != null "> and total_yellow_cards = #{totalYellowCards}</if>
+            <if test="totalRedCards != null "> and total_red_cards = #{totalRedCards}</if>
+            <if test="totalPlayingTime != null "> and total_playing_time = #{totalPlayingTime}</if>
+            <if test="avgRating != null "> and avg_rating = #{avgRating}</if>
+            <if test="photoUrl != null  and photoUrl != ''"> and photo_url = #{photoUrl}</if>
+            <if test="isCaptain != null  and isCaptain != ''"> and is_captain = #{isCaptain}</if>
+            <if test="playingStatus != null  and playingStatus != ''"> and playing_status = #{playingStatus}</if>
+            <if test="contractStart != null "> and contract_start = #{contractStart}</if>
+            <if test="contractEnd != null "> and contract_end = #{contractEnd}</if>
+            <if test="marketValue != null "> and market_value = #{marketValue}</if>
+        </where>
+    </select>
+    
+    <select id="selectPlayerDetailByPlayerId" parameterType="Long" resultMap="PlayerDetailResult">
+        <include refid="selectPlayerDetailVo"/>
+        where player_id = #{playerId}
+    </select>
+
+    <insert id="insertPlayerDetail" parameterType="PlayerDetail" useGeneratedKeys="true" keyProperty="playerId">
+        insert into player_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="teamId != null">team_id,</if>
+            <if test="height != null">height,</if>
+            <if test="weight != null">weight,</if>
+            <if test="nationality != null">nationality,</if>
+            <if test="preferredFoot != null">preferred_foot,</if>
+            <if test="totalGoals != null">total_goals,</if>
+            <if test="totalAssists != null">total_assists,</if>
+            <if test="totalYellowCards != null">total_yellow_cards,</if>
+            <if test="totalRedCards != null">total_red_cards,</if>
+            <if test="totalPlayingTime != null">total_playing_time,</if>
+            <if test="avgRating != null">avg_rating,</if>
+            <if test="photoUrl != null">photo_url,</if>
+            <if test="isCaptain != null">is_captain,</if>
+            <if test="playingStatus != null">playing_status,</if>
+            <if test="contractStart != null">contract_start,</if>
+            <if test="contractEnd != null">contract_end,</if>
+            <if test="marketValue != null">market_value,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="teamId != null">#{teamId},</if>
+            <if test="height != null">#{height},</if>
+            <if test="weight != null">#{weight},</if>
+            <if test="nationality != null">#{nationality},</if>
+            <if test="preferredFoot != null">#{preferredFoot},</if>
+            <if test="totalGoals != null">#{totalGoals},</if>
+            <if test="totalAssists != null">#{totalAssists},</if>
+            <if test="totalYellowCards != null">#{totalYellowCards},</if>
+            <if test="totalRedCards != null">#{totalRedCards},</if>
+            <if test="totalPlayingTime != null">#{totalPlayingTime},</if>
+            <if test="avgRating != null">#{avgRating},</if>
+            <if test="photoUrl != null">#{photoUrl},</if>
+            <if test="isCaptain != null">#{isCaptain},</if>
+            <if test="playingStatus != null">#{playingStatus},</if>
+            <if test="contractStart != null">#{contractStart},</if>
+            <if test="contractEnd != null">#{contractEnd},</if>
+            <if test="marketValue != null">#{marketValue},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePlayerDetail" parameterType="PlayerDetail">
+        update player_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="teamId != null">team_id = #{teamId},</if>
+            <if test="height != null">height = #{height},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="nationality != null">nationality = #{nationality},</if>
+            <if test="preferredFoot != null">preferred_foot = #{preferredFoot},</if>
+            <if test="totalGoals != null">total_goals = #{totalGoals},</if>
+            <if test="totalAssists != null">total_assists = #{totalAssists},</if>
+            <if test="totalYellowCards != null">total_yellow_cards = #{totalYellowCards},</if>
+            <if test="totalRedCards != null">total_red_cards = #{totalRedCards},</if>
+            <if test="totalPlayingTime != null">total_playing_time = #{totalPlayingTime},</if>
+            <if test="avgRating != null">avg_rating = #{avgRating},</if>
+            <if test="photoUrl != null">photo_url = #{photoUrl},</if>
+            <if test="isCaptain != null">is_captain = #{isCaptain},</if>
+            <if test="playingStatus != null">playing_status = #{playingStatus},</if>
+            <if test="contractStart != null">contract_start = #{contractStart},</if>
+            <if test="contractEnd != null">contract_end = #{contractEnd},</if>
+            <if test="marketValue != null">market_value = #{marketValue},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where player_id = #{playerId}
+    </update>
+
+    <delete id="deletePlayerDetailByPlayerId" parameterType="Long">
+        delete from player_detail where player_id = #{playerId}
+    </delete>
+
+    <delete id="deletePlayerDetailByPlayerIds" parameterType="String">
+        delete from player_detail where player_id in 
+        <foreach item="playerId" collection="array" open="(" separator="," close=")">
+            #{playerId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.VTeamRankingMapper">
+    
+    <resultMap type="VTeamRanking" id="VTeamRankingResult">
+        <result property="teamId"    column="team_id"    />
+        <result property="teamName"    column="team_name"    />
+        <result property="logo"    column="logo"    />
+        <result property="currentPoints"    column="current_points"    />
+        <result property="totalMatches"    column="total_matches"    />
+        <result property="wins"    column="wins"    />
+        <result property="draws"    column="draws"    />
+        <result property="losses"    column="losses"    />
+        <result property="goalsFor"    column="goals_for"    />
+        <result property="goalsAgainst"    column="goals_against"    />
+        <result property="goalDifference"    column="goal_difference"    />
+        <result property="winPercentage"    column="win_percentage"    />
+        <result property="rankPosition"    column="rank_position"    />
+    </resultMap>
+
+    <sql id="selectVTeamRankingVo">
+        select team_id, team_name, logo, current_points, total_matches, wins, draws, losses, goals_for, goals_against, goal_difference, win_percentage, rank_position from v_team_ranking
+    </sql>
+
+    <select id="selectVTeamRankingList" parameterType="VTeamRanking" resultMap="VTeamRankingResult">
+        <include refid="selectVTeamRankingVo"/>
+        <where>  
+            <if test="teamId != null "> and team_id = #{teamId}</if>
+            <if test="teamName != null  and teamName != ''"> and team_name like concat('%', #{teamName}, '%')</if>
+            <if test="logo != null  and logo != ''"> and logo = #{logo}</if>
+            <if test="currentPoints != null "> and current_points = #{currentPoints}</if>
+            <if test="totalMatches != null "> and total_matches = #{totalMatches}</if>
+            <if test="wins != null "> and wins = #{wins}</if>
+            <if test="draws != null "> and draws = #{draws}</if>
+            <if test="losses != null "> and losses = #{losses}</if>
+            <if test="goalsFor != null "> and goals_for = #{goalsFor}</if>
+            <if test="goalsAgainst != null "> and goals_against = #{goalsAgainst}</if>
+            <if test="goalDifference != null "> and goal_difference = #{goalDifference}</if>
+            <if test="winPercentage != null "> and win_percentage = #{winPercentage}</if>
+            <if test="rankPosition != null  and rankPosition != ''"> and rank_position = #{rankPosition}</if>
+        </where>
+    </select>
+    
+    <select id="selectVTeamRankingByTeamId" parameterType="Long" resultMap="VTeamRankingResult">
+        <include refid="selectVTeamRankingVo"/>
+        where team_id = #{teamId}
+    </select>
+
+    <insert id="insertVTeamRanking" parameterType="VTeamRanking">
+        insert into v_team_ranking
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="teamId != null">team_id,</if>
+            <if test="teamName != null and teamName != ''">team_name,</if>
+            <if test="logo != null">logo,</if>
+            <if test="currentPoints != null">current_points,</if>
+            <if test="totalMatches != null">total_matches,</if>
+            <if test="wins != null">wins,</if>
+            <if test="draws != null">draws,</if>
+            <if test="losses != null">losses,</if>
+            <if test="goalsFor != null">goals_for,</if>
+            <if test="goalsAgainst != null">goals_against,</if>
+            <if test="goalDifference != null">goal_difference,</if>
+            <if test="winPercentage != null">win_percentage,</if>
+            <if test="rankPosition != null and rankPosition != ''">rank_position,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="teamId != null">#{teamId},</if>
+            <if test="teamName != null and teamName != ''">#{teamName},</if>
+            <if test="logo != null">#{logo},</if>
+            <if test="currentPoints != null">#{currentPoints},</if>
+            <if test="totalMatches != null">#{totalMatches},</if>
+            <if test="wins != null">#{wins},</if>
+            <if test="draws != null">#{draws},</if>
+            <if test="losses != null">#{losses},</if>
+            <if test="goalsFor != null">#{goalsFor},</if>
+            <if test="goalsAgainst != null">#{goalsAgainst},</if>
+            <if test="goalDifference != null">#{goalDifference},</if>
+            <if test="winPercentage != null">#{winPercentage},</if>
+            <if test="rankPosition != null and rankPosition != ''">#{rankPosition},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVTeamRanking" parameterType="VTeamRanking">
+        update v_team_ranking
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="teamName != null and teamName != ''">team_name = #{teamName},</if>
+            <if test="logo != null">logo = #{logo},</if>
+            <if test="currentPoints != null">current_points = #{currentPoints},</if>
+            <if test="totalMatches != null">total_matches = #{totalMatches},</if>
+            <if test="wins != null">wins = #{wins},</if>
+            <if test="draws != null">draws = #{draws},</if>
+            <if test="losses != null">losses = #{losses},</if>
+            <if test="goalsFor != null">goals_for = #{goalsFor},</if>
+            <if test="goalsAgainst != null">goals_against = #{goalsAgainst},</if>
+            <if test="goalDifference != null">goal_difference = #{goalDifference},</if>
+            <if test="winPercentage != null">win_percentage = #{winPercentage},</if>
+            <if test="rankPosition != null and rankPosition != ''">rank_position = #{rankPosition},</if>
+        </trim>
+        where team_id = #{teamId}
+    </update>
+
+    <delete id="deleteVTeamRankingByTeamId" parameterType="Long">
+        delete from v_team_ranking where team_id = #{teamId}
+    </delete>
+
+    <delete id="deleteVTeamRankingByTeamIds" parameterType="String">
+        delete from v_team_ranking where team_id in 
+        <foreach item="teamId" collection="array" open="(" separator="," close=")">
+            #{teamId}
+        </foreach>
+    </delete>
+</mapper>

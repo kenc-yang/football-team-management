@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.VMatchDetailMapper">
+    
+    <resultMap type="VMatchDetail" id="VMatchDetailResult">
+        <result property="matchId"    column="match_id"    />
+        <result property="matchDate"    column="match_date"    />
+        <result property="matchTime"    column="match_time"    />
+        <result property="homeTeamId"    column="home_team_id"    />
+        <result property="homeTeam"    column="home_team"    />
+        <result property="homeTeamLogo"    column="home_team_logo"    />
+        <result property="awayTeamId"    column="away_team_id"    />
+        <result property="awayTeam"    column="away_team"    />
+        <result property="awayTeamLogo"    column="away_team_logo"    />
+        <result property="homeScore"    column="home_score"    />
+        <result property="awayScore"    column="away_score"    />
+        <result property="result"    column="result"    />
+        <result property="stadium"    column="stadium"    />
+        <result property="competitionType"    column="competition_type"    />
+        <result property="roundNumber"    column="round_number"    />
+        <result property="attendance"    column="attendance"    />
+        <result property="weather"    column="weather"    />
+        <result property="referee"    column="referee"    />
+        <result property="matchStatus"    column="match_status"    />
+    </resultMap>
+
+    <sql id="selectVMatchDetailVo">
+        select match_id, match_date, match_time, home_team_id, home_team, home_team_logo, away_team_id, away_team, away_team_logo, home_score, away_score, result, stadium, competition_type, round_number, attendance, weather, referee, match_status from v_match_detail
+    </sql>
+
+    <select id="selectVMatchDetailList" parameterType="VMatchDetail" resultMap="VMatchDetailResult">
+        <include refid="selectVMatchDetailVo"/>
+        <where>  
+            <if test="matchId != null "> and match_id = #{matchId}</if>
+            <if test="matchDate != null "> and match_date = #{matchDate}</if>
+            <if test="matchTime != null "> and match_time = #{matchTime}</if>
+            <if test="homeTeamId != null "> and home_team_id = #{homeTeamId}</if>
+            <if test="homeTeam != null  and homeTeam != ''"> and home_team = #{homeTeam}</if>
+            <if test="homeTeamLogo != null  and homeTeamLogo != ''"> and home_team_logo = #{homeTeamLogo}</if>
+            <if test="awayTeamId != null "> and away_team_id = #{awayTeamId}</if>
+            <if test="awayTeam != null  and awayTeam != ''"> and away_team = #{awayTeam}</if>
+            <if test="awayTeamLogo != null  and awayTeamLogo != ''"> and away_team_logo = #{awayTeamLogo}</if>
+            <if test="homeScore != null "> and home_score = #{homeScore}</if>
+            <if test="awayScore != null "> and away_score = #{awayScore}</if>
+            <if test="result != null  and result != ''"> and result = #{result}</if>
+            <if test="stadium != null  and stadium != ''"> and stadium = #{stadium}</if>
+            <if test="competitionType != null  and competitionType != ''"> and competition_type = #{competitionType}</if>
+            <if test="roundNumber != null "> and round_number = #{roundNumber}</if>
+            <if test="attendance != null "> and attendance = #{attendance}</if>
+            <if test="weather != null  and weather != ''"> and weather = #{weather}</if>
+            <if test="referee != null  and referee != ''"> and referee = #{referee}</if>
+            <if test="matchStatus != null  and matchStatus != ''"> and match_status = #{matchStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectVMatchDetailByMatchId" parameterType="Long" resultMap="VMatchDetailResult">
+        <include refid="selectVMatchDetailVo"/>
+        where match_id = #{matchId}
+    </select>
+
+    <insert id="insertVMatchDetail" parameterType="VMatchDetail">
+        insert into v_match_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="matchId != null">match_id,</if>
+            <if test="matchDate != null">match_date,</if>
+            <if test="matchTime != null">match_time,</if>
+            <if test="homeTeamId != null">home_team_id,</if>
+            <if test="homeTeam != null and homeTeam != ''">home_team,</if>
+            <if test="homeTeamLogo != null">home_team_logo,</if>
+            <if test="awayTeamId != null">away_team_id,</if>
+            <if test="awayTeam != null and awayTeam != ''">away_team,</if>
+            <if test="awayTeamLogo != null">away_team_logo,</if>
+            <if test="homeScore != null">home_score,</if>
+            <if test="awayScore != null">away_score,</if>
+            <if test="result != null">result,</if>
+            <if test="stadium != null">stadium,</if>
+            <if test="competitionType != null">competition_type,</if>
+            <if test="roundNumber != null">round_number,</if>
+            <if test="attendance != null">attendance,</if>
+            <if test="weather != null">weather,</if>
+            <if test="referee != null">referee,</if>
+            <if test="matchStatus != null">match_status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="matchId != null">#{matchId},</if>
+            <if test="matchDate != null">#{matchDate},</if>
+            <if test="matchTime != null">#{matchTime},</if>
+            <if test="homeTeamId != null">#{homeTeamId},</if>
+            <if test="homeTeam != null and homeTeam != ''">#{homeTeam},</if>
+            <if test="homeTeamLogo != null">#{homeTeamLogo},</if>
+            <if test="awayTeamId != null">#{awayTeamId},</if>
+            <if test="awayTeam != null and awayTeam != ''">#{awayTeam},</if>
+            <if test="awayTeamLogo != null">#{awayTeamLogo},</if>
+            <if test="homeScore != null">#{homeScore},</if>
+            <if test="awayScore != null">#{awayScore},</if>
+            <if test="result != null">#{result},</if>
+            <if test="stadium != null">#{stadium},</if>
+            <if test="competitionType != null">#{competitionType},</if>
+            <if test="roundNumber != null">#{roundNumber},</if>
+            <if test="attendance != null">#{attendance},</if>
+            <if test="weather != null">#{weather},</if>
+            <if test="referee != null">#{referee},</if>
+            <if test="matchStatus != null">#{matchStatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVMatchDetail" parameterType="VMatchDetail">
+        update v_match_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="matchDate != null">match_date = #{matchDate},</if>
+            <if test="matchTime != null">match_time = #{matchTime},</if>
+            <if test="homeTeamId != null">home_team_id = #{homeTeamId},</if>
+            <if test="homeTeam != null and homeTeam != ''">home_team = #{homeTeam},</if>
+            <if test="homeTeamLogo != null">home_team_logo = #{homeTeamLogo},</if>
+            <if test="awayTeamId != null">away_team_id = #{awayTeamId},</if>
+            <if test="awayTeam != null and awayTeam != ''">away_team = #{awayTeam},</if>
+            <if test="awayTeamLogo != null">away_team_logo = #{awayTeamLogo},</if>
+            <if test="homeScore != null">home_score = #{homeScore},</if>
+            <if test="awayScore != null">away_score = #{awayScore},</if>
+            <if test="result != null">result = #{result},</if>
+            <if test="stadium != null">stadium = #{stadium},</if>
+            <if test="competitionType != null">competition_type = #{competitionType},</if>
+            <if test="roundNumber != null">round_number = #{roundNumber},</if>
+            <if test="attendance != null">attendance = #{attendance},</if>
+            <if test="weather != null">weather = #{weather},</if>
+            <if test="referee != null">referee = #{referee},</if>
+            <if test="matchStatus != null">match_status = #{matchStatus},</if>
+        </trim>
+        where match_id = #{matchId}
+    </update>
+
+    <delete id="deleteVMatchDetailByMatchId" parameterType="Long">
+        delete from v_match_detail where match_id = #{matchId}
+    </delete>
+
+    <delete id="deleteVMatchDetailByMatchIds" parameterType="String">
+        delete from v_match_detail where match_id in 
+        <foreach item="matchId" collection="array" open="(" separator="," close=")">
+            #{matchId}
+        </foreach>
+    </delete>
+</mapper>

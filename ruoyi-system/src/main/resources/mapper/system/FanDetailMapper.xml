@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.FanDetailMapper">
+    
+    <resultMap type="FanDetail" id="FanDetailResult">
+        <result property="fanId"    column="fan_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="favoriteTeamId"    column="favorite_team_id"    />
+        <result property="favoritePlayerId"    column="favorite_player_id"    />
+        <result property="joinDate"    column="join_date"    />
+        <result property="membershipLevel"    column="membership_level"    />
+        <result property="totalMessages"    column="total_messages"    />
+        <result property="totalLikes"    column="total_likes"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectFanDetailVo">
+        select fan_id, user_id, favorite_team_id, favorite_player_id, join_date, membership_level, total_messages, total_likes, create_by, create_time, update_by, update_time, remark from fan_detail
+    </sql>
+
+    <select id="selectFanDetailList" parameterType="FanDetail" resultMap="FanDetailResult">
+        <include refid="selectFanDetailVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="favoriteTeamId != null "> and favorite_team_id = #{favoriteTeamId}</if>
+            <if test="favoritePlayerId != null "> and favorite_player_id = #{favoritePlayerId}</if>
+            <if test="joinDate != null "> and join_date = #{joinDate}</if>
+            <if test="membershipLevel != null  and membershipLevel != ''"> and membership_level = #{membershipLevel}</if>
+            <if test="totalMessages != null "> and total_messages = #{totalMessages}</if>
+            <if test="totalLikes != null "> and total_likes = #{totalLikes}</if>
+        </where>
+    </select>
+    
+    <select id="selectFanDetailByFanId" parameterType="Long" resultMap="FanDetailResult">
+        <include refid="selectFanDetailVo"/>
+        where fan_id = #{fanId}
+    </select>
+
+    <insert id="insertFanDetail" parameterType="FanDetail" useGeneratedKeys="true" keyProperty="fanId">
+        insert into fan_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="favoriteTeamId != null">favorite_team_id,</if>
+            <if test="favoritePlayerId != null">favorite_player_id,</if>
+            <if test="joinDate != null">join_date,</if>
+            <if test="membershipLevel != null">membership_level,</if>
+            <if test="totalMessages != null">total_messages,</if>
+            <if test="totalLikes != null">total_likes,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="favoriteTeamId != null">#{favoriteTeamId},</if>
+            <if test="favoritePlayerId != null">#{favoritePlayerId},</if>
+            <if test="joinDate != null">#{joinDate},</if>
+            <if test="membershipLevel != null">#{membershipLevel},</if>
+            <if test="totalMessages != null">#{totalMessages},</if>
+            <if test="totalLikes != null">#{totalLikes},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFanDetail" parameterType="FanDetail">
+        update fan_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="favoriteTeamId != null">favorite_team_id = #{favoriteTeamId},</if>
+            <if test="favoritePlayerId != null">favorite_player_id = #{favoritePlayerId},</if>
+            <if test="joinDate != null">join_date = #{joinDate},</if>
+            <if test="membershipLevel != null">membership_level = #{membershipLevel},</if>
+            <if test="totalMessages != null">total_messages = #{totalMessages},</if>
+            <if test="totalLikes != null">total_likes = #{totalLikes},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where fan_id = #{fanId}
+    </update>
+
+    <delete id="deleteFanDetailByFanId" parameterType="Long">
+        delete from fan_detail where fan_id = #{fanId}
+    </delete>
+
+    <delete id="deleteFanDetailByFanIds" parameterType="String">
+        delete from fan_detail where fan_id in 
+        <foreach item="fanId" collection="array" open="(" separator="," close=")">
+            #{fanId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MatchInfoMapper">
+    
+    <resultMap type="MatchInfo" id="MatchInfoResult">
+        <result property="matchId"    column="match_id"    />
+        <result property="matchCode"    column="match_code"    />
+        <result property="homeTeamId"    column="home_team_id"    />
+        <result property="awayTeamId"    column="away_team_id"    />
+        <result property="matchDate"    column="match_date"    />
+        <result property="matchTime"    column="match_time"    />
+        <result property="stadium"    column="stadium"    />
+        <result property="competitionType"    column="competition_type"    />
+        <result property="roundNumber"    column="round_number"    />
+        <result property="homeScore"    column="home_score"    />
+        <result property="awayScore"    column="away_score"    />
+        <result property="homePoints"    column="home_points"    />
+        <result property="awayPoints"    column="away_points"    />
+        <result property="result"    column="result"    />
+        <result property="matchStatus"    column="match_status"    />
+        <result property="attendance"    column="attendance"    />
+        <result property="referee"    column="referee"    />
+        <result property="weather"    column="weather"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectMatchInfoVo">
+        select match_id, match_code, home_team_id, away_team_id, match_date, match_time, stadium, competition_type, round_number, home_score, away_score, home_points, away_points, result, match_status, attendance, referee, weather, create_by, create_time, update_by, update_time, remark from match_info
+    </sql>
+
+    <select id="selectMatchInfoList" parameterType="MatchInfo" resultMap="MatchInfoResult">
+        <include refid="selectMatchInfoVo"/>
+        <where>  
+            <if test="matchCode != null  and matchCode != ''"> and match_code = #{matchCode}</if>
+            <if test="homeTeamId != null "> and home_team_id = #{homeTeamId}</if>
+            <if test="awayTeamId != null "> and away_team_id = #{awayTeamId}</if>
+            <if test="matchDate != null "> and match_date = #{matchDate}</if>
+            <if test="matchTime != null "> and match_time = #{matchTime}</if>
+            <if test="stadium != null  and stadium != ''"> and stadium = #{stadium}</if>
+            <if test="competitionType != null  and competitionType != ''"> and competition_type = #{competitionType}</if>
+            <if test="roundNumber != null "> and round_number = #{roundNumber}</if>
+            <if test="homeScore != null "> and home_score = #{homeScore}</if>
+            <if test="awayScore != null "> and away_score = #{awayScore}</if>
+            <if test="homePoints != null "> and home_points = #{homePoints}</if>
+            <if test="awayPoints != null "> and away_points = #{awayPoints}</if>
+            <if test="result != null  and result != ''"> and result = #{result}</if>
+            <if test="matchStatus != null  and matchStatus != ''"> and match_status = #{matchStatus}</if>
+            <if test="attendance != null "> and attendance = #{attendance}</if>
+            <if test="referee != null  and referee != ''"> and referee = #{referee}</if>
+            <if test="weather != null  and weather != ''"> and weather = #{weather}</if>
+        </where>
+    </select>
+    
+    <select id="selectMatchInfoByMatchId" parameterType="Long" resultMap="MatchInfoResult">
+        <include refid="selectMatchInfoVo"/>
+        where match_id = #{matchId}
+    </select>
+
+    <insert id="insertMatchInfo" parameterType="MatchInfo" useGeneratedKeys="true" keyProperty="matchId">
+        insert into match_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="matchCode != null and matchCode != ''">match_code,</if>
+            <if test="homeTeamId != null">home_team_id,</if>
+            <if test="awayTeamId != null">away_team_id,</if>
+            <if test="matchDate != null">match_date,</if>
+            <if test="matchTime != null">match_time,</if>
+            <if test="stadium != null">stadium,</if>
+            <if test="competitionType != null">competition_type,</if>
+            <if test="roundNumber != null">round_number,</if>
+            <if test="homeScore != null">home_score,</if>
+            <if test="awayScore != null">away_score,</if>
+            <if test="homePoints != null">home_points,</if>
+            <if test="awayPoints != null">away_points,</if>
+            <if test="result != null">result,</if>
+            <if test="matchStatus != null">match_status,</if>
+            <if test="attendance != null">attendance,</if>
+            <if test="referee != null">referee,</if>
+            <if test="weather != null">weather,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="matchCode != null and matchCode != ''">#{matchCode},</if>
+            <if test="homeTeamId != null">#{homeTeamId},</if>
+            <if test="awayTeamId != null">#{awayTeamId},</if>
+            <if test="matchDate != null">#{matchDate},</if>
+            <if test="matchTime != null">#{matchTime},</if>
+            <if test="stadium != null">#{stadium},</if>
+            <if test="competitionType != null">#{competitionType},</if>
+            <if test="roundNumber != null">#{roundNumber},</if>
+            <if test="homeScore != null">#{homeScore},</if>
+            <if test="awayScore != null">#{awayScore},</if>
+            <if test="homePoints != null">#{homePoints},</if>
+            <if test="awayPoints != null">#{awayPoints},</if>
+            <if test="result != null">#{result},</if>
+            <if test="matchStatus != null">#{matchStatus},</if>
+            <if test="attendance != null">#{attendance},</if>
+            <if test="referee != null">#{referee},</if>
+            <if test="weather != null">#{weather},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMatchInfo" parameterType="MatchInfo">
+        update match_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="matchCode != null and matchCode != ''">match_code = #{matchCode},</if>
+            <if test="homeTeamId != null">home_team_id = #{homeTeamId},</if>
+            <if test="awayTeamId != null">away_team_id = #{awayTeamId},</if>
+            <if test="matchDate != null">match_date = #{matchDate},</if>
+            <if test="matchTime != null">match_time = #{matchTime},</if>
+            <if test="stadium != null">stadium = #{stadium},</if>
+            <if test="competitionType != null">competition_type = #{competitionType},</if>
+            <if test="roundNumber != null">round_number = #{roundNumber},</if>
+            <if test="homeScore != null">home_score = #{homeScore},</if>
+            <if test="awayScore != null">away_score = #{awayScore},</if>
+            <if test="homePoints != null">home_points = #{homePoints},</if>
+            <if test="awayPoints != null">away_points = #{awayPoints},</if>
+            <if test="result != null">result = #{result},</if>
+            <if test="matchStatus != null">match_status = #{matchStatus},</if>
+            <if test="attendance != null">attendance = #{attendance},</if>
+            <if test="referee != null">referee = #{referee},</if>
+            <if test="weather != null">weather = #{weather},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where match_id = #{matchId}
+    </update>
+
+    <delete id="deleteMatchInfoByMatchId" parameterType="Long">
+        delete from match_info where match_id = #{matchId}
+    </delete>
+
+    <delete id="deleteMatchInfoByMatchIds" parameterType="String">
+        delete from match_info where match_id in 
+        <foreach item="matchId" collection="array" open="(" separator="," close=")">
+            #{matchId}
+        </foreach>
+    </delete>
+</mapper>

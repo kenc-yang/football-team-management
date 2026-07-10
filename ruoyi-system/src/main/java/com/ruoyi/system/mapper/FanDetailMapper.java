@@ -1,0 +1,61 @@
+package com.ruoyi.system.mapper;
+
+import java.util.List;
+import com.ruoyi.system.domain.FanDetail;
+
+/**
+ * 球迷信息扩展Mapper接口
+ * 
+ * @author ck
+ * @date 2025-12-08
+ */
+public interface FanDetailMapper 
+{
+    /**
+     * 查询球迷信息扩展
+     * 
+     * @param fanId 球迷信息扩展主键
+     * @return 球迷信息扩展
+     */
+    public FanDetail selectFanDetailByFanId(Long fanId);
+
+    /**
+     * 查询球迷信息扩展列表
+     * 
+     * @param fanDetail 球迷信息扩展
+     * @return 球迷信息扩展集合
+     */
+    public List<FanDetail> selectFanDetailList(FanDetail fanDetail);
+
+    /**
+     * 新增球迷信息扩展
+     * 
+     * @param fanDetail 球迷信息扩展
+     * @return 结果
+     */
+    public int insertFanDetail(FanDetail fanDetail);
+
+    /**
+     * 修改球迷信息扩展
+     * 
+     * @param fanDetail 球迷信息扩展
+     * @return 结果
+     */
+    public int updateFanDetail(FanDetail fanDetail);
+
+    /**
+     * 删除球迷信息扩展
+     * 
+     * @param fanId 球迷信息扩展主键
+     * @return 结果
+     */
+    public int deleteFanDetailByFanId(Long fanId);
+
+    /**
+     * 批量删除球迷信息扩展
+     * 
+     * @param fanIds 需要删除的数据主键集合
+     * @return 结果
+     */
+    public int deleteFanDetailByFanIds(Long[] fanIds);
+}

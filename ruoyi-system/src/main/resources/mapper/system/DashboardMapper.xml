@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.DashboardMapper">
+
+    <select id="selectStatistics" resultType="java.util.Map">
+        SELECT
+            (SELECT COUNT(*) FROM football_team) AS teamCount,
+            (SELECT COUNT(*) FROM player_detail) AS playerCount,
+            (SELECT COUNT(*) FROM match_info) AS matchCount,
+            (SELECT SUM(home_score + away_score) FROM match_info) AS totalGoals,
+            ROUND(IFNULL(
+                (SELECT SUM(home_score + away_score) / COUNT(*) FROM match_info),
+                0
+            ), 2) AS avgGoalsPerMatch
+    </select>
+
+    <select id="selectRankings" resultType="java.util.Map">
+        SELECT
+            t.ranking_position AS `rank`,
+            ft.team_name AS teamName,
+            ft.logo,
+            t.matches_played AS played,
+            t.wins AS won,
+            t.draws AS drawn,
+            t.losses AS lost,
+            t.goals_for AS goalsFor,
+            t.goals_against AS goalsAgainst,
+            t.goal_difference AS goalDifference,
+            t.points,
+            t.last_5_games AS recentForm
+        FROM team_ranking t
+        LEFT JOIN football_team ft ON t.team_id = ft.team_id
+        WHERE t.season = '2023-2024'
+        ORDER BY t.ranking_position ASC
+        LIMIT 5
+    </select>
+
+    <select id="selectTopScorers" resultType="java.util.Map">
+        SELECT
+            pd.player_id AS id,
+            su.nick_name AS name,
+            ft.team_name AS team,
+            pd.position,
+            pd.total_goals AS goals,
+            pd.total_assists AS assists,
+            pd.photo_url AS avatar
+        FROM player_detail pd
+        LEFT JOIN sys_user su ON pd.user_id = su.user_id
+        LEFT JOIN football_team ft ON pd.team_id = ft.team_id
+        ORDER BY pd.total_goals DESC
+        LIMIT 5
+    </select>
+
+    <select id="selectRecentMatches" resultType="java.util.Map">
+        SELECT
+            m.match_id AS id,
+            DATE_FORMAT(m.match_date, '%Y-%m-%d') AS date,
+            ht.team_name AS homeTeam,
+            ht.logo AS homeLogo,
+            at.team_name AS awayTeam,
+            at.logo AS awayLogo,
+            m.home_score AS homeScore,
+            m.away_score AS awayScore,
+            CASE
+                WHEN m.match_status = '0' THEN '未开始'
+                WHEN m.match_status = '1' THEN '进行中'
+                WHEN m.match_status = '2' THEN '已完成'
+                WHEN m.match_status = '3' THEN '已取消'
+                ELSE '未知'
+            END AS `status`
+        FROM match_info m
+        LEFT JOIN football_team ht ON m.home_team_id = ht.team_id
+        LEFT JOIN football_team at ON m.away_team_id = at.team_id
+        ORDER BY m.match_date DESC, m.match_time DESC
+        LIMIT 5
+    </select>
+
+    <select id="selectAnnouncements" resultType="java.util.Map">
+        SELECT
+            news_id AS id,
+            title,
+            content,
+            DATE_FORMAT(publish_time, '%Y-%m-%d') AS time
+        FROM football_news
+        WHERE status = '1'
+        ORDER BY publish_time DESC
+        LIMIT 3
+    </select>
+
+</mapper>

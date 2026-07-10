@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.FootballTeamMapper">
+    
+    <resultMap type="FootballTeam" id="FootballTeamResult">
+        <result property="teamId"    column="team_id"    />
+        <result property="teamName"    column="team_name"    />
+        <result property="teamCode"    column="team_code"    />
+        <result property="logo"    column="logo"    />
+        <result property="foundedDate"    column="founded_date"    />
+        <result property="homeStadium"    column="home_stadium"    />
+        <result property="city"    column="city"    />
+        <result property="coach"    column="coach"    />
+        <result property="managerId"    column="manager_id"    />
+        <result property="totalMatches"    column="total_matches"    />
+        <result property="wins"    column="wins"    />
+        <result property="draws"    column="draws"    />
+        <result property="losses"    column="losses"    />
+        <result property="goalsFor"    column="goals_for"    />
+        <result property="goalsAgainst"    column="goals_against"    />
+        <result property="currentPoints"    column="current_points"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectFootballTeamVo">
+        select team_id, team_name, team_code, logo, founded_date, home_stadium, city, coach, manager_id, total_matches, wins, draws, losses, goals_for, goals_against, current_points, status, create_by, create_time, update_by, update_time, remark from football_team
+    </sql>
+
+    <select id="selectFootballTeamList" parameterType="FootballTeam" resultMap="FootballTeamResult">
+        <include refid="selectFootballTeamVo"/>
+        <where>  
+            <if test="teamName != null  and teamName != ''"> and team_name like concat('%', #{teamName}, '%')</if>
+            <if test="teamCode != null  and teamCode != ''"> and team_code = #{teamCode}</if>
+            <if test="logo != null  and logo != ''"> and logo = #{logo}</if>
+            <if test="foundedDate != null "> and founded_date = #{foundedDate}</if>
+            <if test="homeStadium != null  and homeStadium != ''"> and home_stadium = #{homeStadium}</if>
+            <if test="city != null  and city != ''"> and city = #{city}</if>
+            <if test="coach != null  and coach != ''"> and coach = #{coach}</if>
+            <if test="managerId != null "> and manager_id = #{managerId}</if>
+            <if test="totalMatches != null "> and total_matches = #{totalMatches}</if>
+            <if test="wins != null "> and wins = #{wins}</if>
+            <if test="draws != null "> and draws = #{draws}</if>
+            <if test="losses != null "> and losses = #{losses}</if>
+            <if test="goalsFor != null "> and goals_for = #{goalsFor}</if>
+            <if test="goalsAgainst != null "> and goals_against = #{goalsAgainst}</if>
+            <if test="currentPoints != null "> and current_points = #{currentPoints}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectFootballTeamByTeamId" parameterType="Long" resultMap="FootballTeamResult">
+        <include refid="selectFootballTeamVo"/>
+        where team_id = #{teamId}
+    </select>
+
+    <insert id="insertFootballTeam" parameterType="FootballTeam" useGeneratedKeys="true" keyProperty="teamId">
+        insert into football_team
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="teamName != null and teamName != ''">team_name,</if>
+            <if test="teamCode != null and teamCode != ''">team_code,</if>
+            <if test="logo != null">logo,</if>
+            <if test="foundedDate != null">founded_date,</if>
+            <if test="homeStadium != null">home_stadium,</if>
+            <if test="city != null">city,</if>
+            <if test="coach != null">coach,</if>
+            <if test="managerId != null">manager_id,</if>
+            <if test="totalMatches != null">total_matches,</if>
+            <if test="wins != null">wins,</if>
+            <if test="draws != null">draws,</if>
+            <if test="losses != null">losses,</if>
+            <if test="goalsFor != null">goals_for,</if>
+            <if test="goalsAgainst != null">goals_against,</if>
+            <if test="currentPoints != null">current_points,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="teamName != null and teamName != ''">#{teamName},</if>
+            <if test="teamCode != null and teamCode != ''">#{teamCode},</if>
+            <if test="logo != null">#{logo},</if>
+            <if test="foundedDate != null">#{foundedDate},</if>
+            <if test="homeStadium != null">#{homeStadium},</if>
+            <if test="city != null">#{city},</if>
+            <if test="coach != null">#{coach},</if>
+            <if test="managerId != null">#{managerId},</if>
+            <if test="totalMatches != null">#{totalMatches},</if>
+            <if test="wins != null">#{wins},</if>
+            <if test="draws != null">#{draws},</if>
+            <if test="losses != null">#{losses},</if>
+            <if test="goalsFor != null">#{goalsFor},</if>
+            <if test="goalsAgainst != null">#{goalsAgainst},</if>
+            <if test="currentPoints != null">#{currentPoints},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFootballTeam" parameterType="FootballTeam">
+        update football_team
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="teamName != null and teamName != ''">team_name = #{teamName},</if>
+            <if test="teamCode != null and teamCode != ''">team_code = #{teamCode},</if>
+            <if test="logo != null">logo = #{logo},</if>
+            <if test="foundedDate != null">founded_date = #{foundedDate},</if>
+            <if test="homeStadium != null">home_stadium = #{homeStadium},</if>
+            <if test="city != null">city = #{city},</if>
+            <if test="coach != null">coach = #{coach},</if>
+            <if test="managerId != null">manager_id = #{managerId},</if>
+            <if test="totalMatches != null">total_matches = #{totalMatches},</if>
+            <if test="wins != null">wins = #{wins},</if>
+            <if test="draws != null">draws = #{draws},</if>
+            <if test="losses != null">losses = #{losses},</if>
+            <if test="goalsFor != null">goals_for = #{goalsFor},</if>
+            <if test="goalsAgainst != null">goals_against = #{goalsAgainst},</if>
+            <if test="currentPoints != null">current_points = #{currentPoints},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where team_id = #{teamId}
+    </update>
+
+    <delete id="deleteFootballTeamByTeamId" parameterType="Long">
+        delete from football_team where team_id = #{teamId}
+    </delete>
+
+    <delete id="deleteFootballTeamByTeamIds" parameterType="String">
+        delete from football_team where team_id in 
+        <foreach item="teamId" collection="array" open="(" separator="," close=")">
+            #{teamId}
+        </foreach>
+    </delete>
+</mapper>

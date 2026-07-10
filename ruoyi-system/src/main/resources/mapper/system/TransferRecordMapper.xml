@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.TransferRecordMapper">
+    
+    <resultMap type="TransferRecord" id="TransferRecordResult">
+        <result property="transferId"    column="transfer_id"    />
+        <result property="playerId"    column="player_id"    />
+        <result property="fromTeamId"    column="from_team_id"    />
+        <result property="toTeamId"    column="to_team_id"    />
+        <result property="transferDate"    column="transfer_date"    />
+        <result property="transferFee"    column="transfer_fee"    />
+        <result property="contractYears"    column="contract_years"    />
+        <result property="transferType"    column="transfer_type"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectTransferRecordVo">
+        select transfer_id, player_id, from_team_id, to_team_id, transfer_date, transfer_fee, contract_years, transfer_type, status, create_by, create_time, update_by, update_time, remark from transfer_record
+    </sql>
+
+    <select id="selectTransferRecordList" parameterType="TransferRecord" resultMap="TransferRecordResult">
+        <include refid="selectTransferRecordVo"/>
+        <where>  
+            <if test="playerId != null "> and player_id = #{playerId}</if>
+            <if test="fromTeamId != null "> and from_team_id = #{fromTeamId}</if>
+            <if test="toTeamId != null "> and to_team_id = #{toTeamId}</if>
+            <if test="transferDate != null "> and transfer_date = #{transferDate}</if>
+            <if test="transferFee != null "> and transfer_fee = #{transferFee}</if>
+            <if test="contractYears != null "> and contract_years = #{contractYears}</if>
+            <if test="transferType != null  and transferType != ''"> and transfer_type = #{transferType}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectTransferRecordByTransferId" parameterType="Long" resultMap="TransferRecordResult">
+        <include refid="selectTransferRecordVo"/>
+        where transfer_id = #{transferId}
+    </select>
+
+    <insert id="insertTransferRecord" parameterType="TransferRecord" useGeneratedKeys="true" keyProperty="transferId">
+        insert into transfer_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="playerId != null">player_id,</if>
+            <if test="fromTeamId != null">from_team_id,</if>
+            <if test="toTeamId != null">to_team_id,</if>
+            <if test="transferDate != null">transfer_date,</if>
+            <if test="transferFee != null">transfer_fee,</if>
+            <if test="contractYears != null">contract_years,</if>
+            <if test="transferType != null">transfer_type,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="playerId != null">#{playerId},</if>
+            <if test="fromTeamId != null">#{fromTeamId},</if>
+            <if test="toTeamId != null">#{toTeamId},</if>
+            <if test="transferDate != null">#{transferDate},</if>
+            <if test="transferFee != null">#{transferFee},</if>
+            <if test="contractYears != null">#{contractYears},</if>
+            <if test="transferType != null">#{transferType},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTransferRecord" parameterType="TransferRecord">
+        update transfer_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="playerId != null">player_id = #{playerId},</if>
+            <if test="fromTeamId != null">from_team_id = #{fromTeamId},</if>
+            <if test="toTeamId != null">to_team_id = #{toTeamId},</if>
+            <if test="transferDate != null">transfer_date = #{transferDate},</if>
+            <if test="transferFee != null">transfer_fee = #{transferFee},</if>
+            <if test="contractYears != null">contract_years = #{contractYears},</if>
+            <if test="transferType != null">transfer_type = #{transferType},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where transfer_id = #{transferId}
+    </update>
+
+    <delete id="deleteTransferRecordByTransferId" parameterType="Long">
+        delete from transfer_record where transfer_id = #{transferId}
+    </delete>
+
+    <delete id="deleteTransferRecordByTransferIds" parameterType="String">
+        delete from transfer_record where transfer_id in 
+        <foreach item="transferId" collection="array" open="(" separator="," close=")">
+            #{transferId}
+        </foreach>
+    </delete>
+</mapper>

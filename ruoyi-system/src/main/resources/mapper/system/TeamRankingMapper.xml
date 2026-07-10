@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.TeamRankingMapper">
+    
+    <resultMap type="TeamRanking" id="TeamRankingResult">
+        <result property="rankingId"    column="ranking_id"    />
+        <result property="teamId"    column="team_id"    />
+        <result property="season"    column="season"    />
+        <result property="matchesPlayed"    column="matches_played"    />
+        <result property="wins"    column="wins"    />
+        <result property="draws"    column="draws"    />
+        <result property="losses"    column="losses"    />
+        <result property="goalsFor"    column="goals_for"    />
+        <result property="goalsAgainst"    column="goals_against"    />
+        <result property="goalDifference"    column="goal_difference"    />
+        <result property="points"    column="points"    />
+        <result property="rankingPosition"    column="ranking_position"    />
+        <result property="homeRecord"    column="home_record"    />
+        <result property="awayRecord"    column="away_record"    />
+        <result property="last5Games"    column="last_5_games"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectTeamRankingVo">
+        select ranking_id, team_id, season, matches_played, wins, draws, losses, goals_for, goals_against, goal_difference, points, ranking_position, home_record, away_record, last_5_games, create_time, update_time from team_ranking
+    </sql>
+
+    <select id="selectTeamRankingList" parameterType="TeamRanking" resultMap="TeamRankingResult">
+        <include refid="selectTeamRankingVo"/>
+        <where>  
+            <if test="teamId != null "> and team_id = #{teamId}</if>
+            <if test="season != null  and season != ''"> and season = #{season}</if>
+            <if test="matchesPlayed != null "> and matches_played = #{matchesPlayed}</if>
+            <if test="wins != null "> and wins = #{wins}</if>
+            <if test="draws != null "> and draws = #{draws}</if>
+            <if test="losses != null "> and losses = #{losses}</if>
+            <if test="goalsFor != null "> and goals_for = #{goalsFor}</if>
+            <if test="goalsAgainst != null "> and goals_against = #{goalsAgainst}</if>
+            <if test="goalDifference != null "> and goal_difference = #{goalDifference}</if>
+            <if test="points != null "> and points = #{points}</if>
+            <if test="rankingPosition != null "> and ranking_position = #{rankingPosition}</if>
+            <if test="homeRecord != null  and homeRecord != ''"> and home_record = #{homeRecord}</if>
+            <if test="awayRecord != null  and awayRecord != ''"> and away_record = #{awayRecord}</if>
+            <if test="last5Games != null  and last5Games != ''"> and last_5_games = #{last5Games}</if>
+        </where>
+    </select>
+    
+    <select id="selectTeamRankingByRankingId" parameterType="Long" resultMap="TeamRankingResult">
+        <include refid="selectTeamRankingVo"/>
+        where ranking_id = #{rankingId}
+    </select>
+
+    <insert id="insertTeamRanking" parameterType="TeamRanking" useGeneratedKeys="true" keyProperty="rankingId">
+        insert into team_ranking
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="teamId != null">team_id,</if>
+            <if test="season != null and season != ''">season,</if>
+            <if test="matchesPlayed != null">matches_played,</if>
+            <if test="wins != null">wins,</if>
+            <if test="draws != null">draws,</if>
+            <if test="losses != null">losses,</if>
+            <if test="goalsFor != null">goals_for,</if>
+            <if test="goalsAgainst != null">goals_against,</if>
+            <if test="goalDifference != null">goal_difference,</if>
+            <if test="points != null">points,</if>
+            <if test="rankingPosition != null">ranking_position,</if>
+            <if test="homeRecord != null">home_record,</if>
+            <if test="awayRecord != null">away_record,</if>
+            <if test="last5Games != null">last_5_games,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="teamId != null">#{teamId},</if>
+            <if test="season != null and season != ''">#{season},</if>
+            <if test="matchesPlayed != null">#{matchesPlayed},</if>
+            <if test="wins != null">#{wins},</if>
+            <if test="draws != null">#{draws},</if>
+            <if test="losses != null">#{losses},</if>
+            <if test="goalsFor != null">#{goalsFor},</if>
+            <if test="goalsAgainst != null">#{goalsAgainst},</if>
+            <if test="goalDifference != null">#{goalDifference},</if>
+            <if test="points != null">#{points},</if>
+            <if test="rankingPosition != null">#{rankingPosition},</if>
+            <if test="homeRecord != null">#{homeRecord},</if>
+            <if test="awayRecord != null">#{awayRecord},</if>
+            <if test="last5Games != null">#{last5Games},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTeamRanking" parameterType="TeamRanking">
+        update team_ranking
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="teamId != null">team_id = #{teamId},</if>
+            <if test="season != null and season != ''">season = #{season},</if>
+            <if test="matchesPlayed != null">matches_played = #{matchesPlayed},</if>
+            <if test="wins != null">wins = #{wins},</if>
+            <if test="draws != null">draws = #{draws},</if>
+            <if test="losses != null">losses = #{losses},</if>
+            <if test="goalsFor != null">goals_for = #{goalsFor},</if>
+            <if test="goalsAgainst != null">goals_against = #{goalsAgainst},</if>
+            <if test="goalDifference != null">goal_difference = #{goalDifference},</if>
+            <if test="points != null">points = #{points},</if>
+            <if test="rankingPosition != null">ranking_position = #{rankingPosition},</if>
+            <if test="homeRecord != null">home_record = #{homeRecord},</if>
+            <if test="awayRecord != null">away_record = #{awayRecord},</if>
+            <if test="last5Games != null">last_5_games = #{last5Games},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where ranking_id = #{rankingId}
+    </update>
+
+    <delete id="deleteTeamRankingByRankingId" parameterType="Long">
+        delete from team_ranking where ranking_id = #{rankingId}
+    </delete>
+
+    <delete id="deleteTeamRankingByRankingIds" parameterType="String">
+        delete from team_ranking where ranking_id in 
+        <foreach item="rankingId" collection="array" open="(" separator="," close=")">
+            #{rankingId}
+        </foreach>
+    </delete>
+</mapper>
